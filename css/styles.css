@@ -184,6 +184,16 @@ ul {
     list-style: none;
 }
 
+::selection {
+    background: var(--green-200);
+    color: var(--green-900);
+}
+
+::-moz-selection {
+    background: var(--green-200);
+    color: var(--green-900);
+}
+
 /* Containers */
 .container {
     max-width: var(--container-width);
@@ -587,6 +597,7 @@ body::after {
 .image-placeholder[style*="background-image"] {
     background-size: cover;
     background-position: center;
+    transition: transform 0.8s var(--ease-out-expo);
 }
 
 .image-placeholder[style*="background-image"] svg,
@@ -597,6 +608,18 @@ body::after {
 .image-placeholder[style*="background-image"]::before {
     background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.15) 100%);
     opacity: 1;
+}
+
+/* Lazy image fade-in */
+.image-placeholder[style*="background-image"]:not(.img-loaded) {
+    opacity: 0;
+    transform: scale(1.05);
+}
+
+.image-placeholder.img-loaded {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.8s var(--ease-out-expo), transform 1s var(--ease-out-expo);
 }
 
 /* ========================================
@@ -756,6 +779,15 @@ body::after {
     color: var(--white) !important;
 }
 
+/* Nav hide on scroll down */
+.navbar.nav-hidden {
+    transform: translateY(-100%);
+}
+
+.navbar {
+    transition: all 0.4s var(--ease-out-expo), transform 0.4s var(--ease-out-expo);
+}
+
 /* Hamburger */
 .nav-toggle {
     display: none;
@@ -808,8 +840,8 @@ body::after {
     align-items: center;
     justify-content: center;
     background:
-        linear-gradient(160deg, rgba(26,58,42,0.82) 0%, rgba(35,77,56,0.75) 40%, rgba(45,97,71,0.7) 100%),
-        url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80');
+        linear-gradient(160deg, rgba(26,58,42,0.78) 0%, rgba(35,77,56,0.72) 40%, rgba(45,97,71,0.68) 100%),
+        url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
     background-position: center;
     overflow: hidden;
@@ -1283,6 +1315,14 @@ body::after {
     margin-bottom: 24px;
 }
 
+.service-item--card:hover .image-placeholder {
+    transform: scale(1.06);
+}
+
+.service-item--large:hover .image-placeholder {
+    transform: scale(1.04);
+}
+
 .service-item--card .service-number {
     top: 10px;
     right: 16px;
@@ -1640,11 +1680,12 @@ body::after {
 
 .gallery-item .image-placeholder {
     border-radius: 0;
-    transition: transform 0.6s var(--ease-out-expo);
+    transition: transform 0.8s var(--ease-out-expo), filter 0.8s;
 }
 
 .gallery-item:hover .image-placeholder {
-    transform: scale(1.05);
+    transform: scale(1.08);
+    filter: brightness(1.05);
 }
 
 .gallery-overlay {
@@ -1768,6 +1809,11 @@ body::after {
     z-index: 3;
     font-size: 1.2rem;
     color: var(--gold-600);
+}
+
+.ba-slider.ba-active .ba-handle::after {
+    transform: translate(-50%, -50%) scale(1.15);
+    border-color: var(--green-500);
 }
 
 .ba-caption {
